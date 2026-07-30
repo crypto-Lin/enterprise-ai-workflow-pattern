@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise AI Workflow Pattern Architecture Overview</title>
+  <desc id="desc">Reference architecture showing input, AI-assisted processing, asset materialization, deterministic execution, review, and governance layers.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 32px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px Arial, sans-serif; fill: #475569; }
+      .group { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .group-label { font: 700 17px Arial, sans-serif; fill: #334155; }
+      .box-title { font: 700 16px Arial, sans-serif; fill: #0f172a; }
+      .box-text { font: 400 13px Arial, sans-serif; fill: #475569; }
+      .small { font: 400 12px Arial, sans-serif; fill: #64748b; }
+      .line { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .soft-line { stroke: #94a3b8; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .input { fill: #eff6ff; stroke: #60a5fa; }
+      .ai { fill: #f0fdf4; stroke: #4ade80; }
+      .asset { fill: #fff7ed; stroke: #fb923c; }
+      .exec { fill: #f5f3ff; stroke: #a78bfa; }
+      .review { fill: #fdf2f8; stroke: #f472b6; }
+      .gov { fill: #f1f5f9; stroke: #94a3b8; }
+      .pill { fill: #ffffff; stroke: #cbd5e1; }
+      .pill-text { font: 600 12px Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="720"/>
+  <text class="title" x="56" y="64">Enterprise AI Workflow Pattern</text>
+  <text class="subtitle" x="56" y="94">AI understands and compiles. Assets preserve. Runtime executes. Humans remain accountable.</text>
+
+  <rect class="input" x="56" y="150" width="170" height="120" rx="8"/>
+  <text class="box-title" x="78" y="185">Input Layer</text>
+  <text class="box-text" x="78" y="213">Documents</text>
+  <text class="box-text" x="78" y="235">Policies</text>
+  <text class="box-text" x="78" y="257">Cases and context</text>
+
+  <rect class="group" x="286" y="116" width="300" height="222" rx="8"/>
+  <text class="group-label" x="312" y="148">AI-Assisted Processing</text>
+
+  <rect class="ai" x="316" y="172" width="240" height="62" rx="8"/>
+  <text class="box-title" x="338" y="197">Understanding Layer</text>
+  <text class="box-text" x="338" y="220">Classification, extraction, validation</text>
+
+  <rect class="ai" x="316" y="254" width="240" height="62" rx="8"/>
+  <text class="box-title" x="338" y="279">Compilation Layer</text>
+  <text class="box-text" x="338" y="302">Rule interpretation and flow planning</text>
+
+  <rect class="asset" x="652" y="150" width="184" height="120" rx="8"/>
+  <text class="box-title" x="675" y="185">Asset Layer</text>
+  <text class="box-text" x="675" y="213">Fact assets</text>
+  <text class="box-text" x="675" y="235">Rule and flow assets</text>
+  <text class="box-text" x="675" y="257">Trace records</text>
+
+  <rect class="exec" x="902" y="150" width="170" height="120" rx="8"/>
+  <text class="box-title" x="925" y="185">Execution Layer</text>
+  <text class="box-text" x="925" y="213">Deterministic runtime</text>
+  <text class="box-text" x="925" y="235">Condition evaluation</text>
+  <text class="box-text" x="925" y="257">Replayable results</text>
+
+  <rect class="review" x="1130" y="150" width="120" height="120" rx="8"/>
+  <text class="box-title" x="1152" y="185">Review</text>
+  <text class="box-text" x="1152" y="213">Evidence</text>
+  <text class="box-text" x="1152" y="235">Results</text>
+  <text class="box-text" x="1152" y="257">Decision</text>
+
+  <path class="line" d="M226 210 H304"/>
+  <path class="line" d="M556 203 H652"/>
+  <path class="line" d="M556 285 C594 285 606 210 652 210"/>
+  <path class="line" d="M836 210 H902"/>
+  <path class="line" d="M1072 210 H1130"/>
+
+  <rect class="gov" x="240" y="424" width="800" height="126" rx="8"/>
+  <text class="group-label" x="274" y="460">Governance Layer</text>
+  <text class="box-text" x="274" y="486">Audit, versioning, observability, access control, approval gates, and replay.</text>
+
+  <rect class="pill" x="274" y="510" width="118" height="28" rx="14"/>
+  <text class="pill-text" x="296" y="529">Audit Events</text>
+  <rect class="pill" x="408" y="510" width="118" height="28" rx="14"/>
+  <text class="pill-text" x="431" y="529">Versioning</text>
+  <rect class="pill" x="542" y="510" width="130" height="28" rx="14"/>
+  <text class="pill-text" x="561" y="529">Access Control</text>
+  <rect class="pill" x="688" y="510" width="112" height="28" rx="14"/>
+  <text class="pill-text" x="713" y="529">Replay</text>
+  <rect class="pill" x="816" y="510" width="150" height="28" rx="14"/>
+  <text class="pill-text" x="834" y="529">Quality Signals</text>
+
+  <path class="soft-line" d="M744 270 V424"/>
+  <path class="soft-line" d="M987 270 C987 348 900 386 900 424"/>
+  <path class="soft-line" d="M1190 270 C1190 360 1040 382 1010 424"/>
+
+  <rect class="group" x="154" y="604" width="972" height="54" rx="8"/>
+  <text class="box-title" x="178" y="627">Stable contract boundary</text>
+  <text class="small" x="178" y="648">WorkflowRequest, FactAsset, RuleAsset, ExecutionContext, ExecutionResult, ExecutionTrace, ErrorEnvelope, Meta</text>
+</svg>

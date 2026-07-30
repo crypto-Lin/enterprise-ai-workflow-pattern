@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/enterprise-ai-workflow-pattern/rule_asset.schema.json",
+  "title": "RuleAsset",
+  "type": "object",
+  "required": [
+    "asset_type",
+    "asset_id",
+    "asset_version",
+    "flow_name",
+    "start_node",
+    "nodes",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "asset_type": {
+      "const": "rule_asset"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "flow_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_node": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/variable_definition"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node_definition"
+      }
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "request_id",
+        "correlation_id",
+        "timestamp"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "correlation_id": {
+          "type": "string"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "variable_definition": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "node_definition": {
+      "type": "object",
+      "required": [
+        "node_name",
+        "description",
+        "input_variables",
+        "execution_logic",
+        "next_step_logic"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "node_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "input_variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variable_definition"
+          }
+        },
+        "execution_logic": {
+          "$ref": "#/$defs/execution_logic"
+        },
+        "next_step_logic": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition_item"
+          }
+        }
+      }
+    },
+    "execution_logic": {
+      "type": "object",
+      "required": [
+        "type",
+        "chain"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "chain"
+        },
+        "chain": {
+          "$ref": "#/$defs/chain"
+        }
+      }
+    },
+    "chain": {
+      "type": "object",
+      "required": [
+        "steps",
+        "return_step"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/chain_step"
+          }
+        },
+        "return_step": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "chain_step": {
+      "type": "object",
+      "required": [
+        "step_name",
+        "function",
+        "args"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "output_variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variable_definition"
+          }
+        }
+      }
+    },
+    "transition_item": {
+      "type": "object",
+      "required": [
+        "condition",
+        "exit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_node": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exit": {
+          "type": "boolean"
+        },
+        "exit_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

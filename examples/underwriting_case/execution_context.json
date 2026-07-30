@@ -1,0 +1,15 @@
+{
+  "flow_name": "underwriting_case_review",
+  "node_name": "income_check",
+  "input_variables": {
+    "annual_income": 96000,
+    "credit_score": 715
+  },
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:05:00Z"
+  }
+}

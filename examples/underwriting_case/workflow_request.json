@@ -1,0 +1,38 @@
+{
+  "workflow_name": "underwriting_case_review",
+  "documents": [
+    {
+      "document_id": "DOC-001",
+      "document_type": "loan_application",
+      "source_uri": "s3://enterprise-ai-workflow/examples/case-001/loan-application.pdf"
+    },
+    {
+      "document_id": "DOC-002",
+      "document_type": "bank_statement",
+      "source_uri": "s3://enterprise-ai-workflow/examples/case-001/bank-statement.pdf"
+    }
+  ],
+  "policy_sources": [
+    {
+      "policy_id": "POLICY-UNDERWRITING-001",
+      "source_uri": "s3://enterprise-ai-workflow/policies/underwriting-policy-v1.pdf"
+    }
+  ],
+  "input_context": {
+    "product_type": "personal_loan",
+    "requested_amount": 30000,
+    "currency": "USD"
+  },
+  "requested_outputs": [
+    "facts",
+    "execution_result",
+    "trace"
+  ],
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:00:00Z"
+  }
+}

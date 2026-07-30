@@ -1,0 +1,61 @@
+{
+  "trace_id": "TRACE-CASE-001-V1",
+  "flow_name": "underwriting_case_review",
+  "steps": [
+    {
+      "step_index": 1,
+      "node_name": "income_check",
+      "outputs": [
+        {
+          "name": "income_check_passed",
+          "value": true,
+          "description": "Whether the income threshold passed."
+        }
+      ],
+      "decision": {
+        "matched_condition": "income_check_passed == true",
+        "action": "GO_TO_NEXT_NODE",
+        "next_node": "credit_check"
+      }
+    },
+    {
+      "step_index": 2,
+      "node_name": "credit_check",
+      "outputs": [
+        {
+          "name": "credit_check_passed",
+          "value": true,
+          "description": "Whether the credit score threshold passed."
+        }
+      ],
+      "decision": {
+        "matched_condition": "credit_check_passed == true",
+        "action": "GO_TO_NEXT_NODE",
+        "next_node": "final_recommendation"
+      }
+    },
+    {
+      "step_index": 3,
+      "node_name": "final_recommendation",
+      "outputs": [
+        {
+          "name": "recommendation",
+          "value": "approve_for_human_review",
+          "description": "Rule-based recommendation for human review."
+        }
+      ],
+      "decision": {
+        "matched_condition": "recommendation == 'approve_for_human_review'",
+        "action": "EXIT",
+        "reason": "All checks passed. Human review is still required."
+      }
+    }
+  ],
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:06:00Z"
+  }
+}

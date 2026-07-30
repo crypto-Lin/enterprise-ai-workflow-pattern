@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise AI Workflow Data Lifecycle</title>
+  <desc id="desc">Sequence showing how raw business input becomes governed assets, deterministic outputs, trace, and human review.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #475569; }
+      .stage { stroke-width: 2; rx: 8; }
+      .stage-title { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .stage-text { font: 400 12px Arial, sans-serif; fill: #475569; }
+      .line { stroke: #334155; stroke-width: 2.1; fill: none; marker-end: url(#arrow); }
+      .note { font: 600 13px Arial, sans-serif; fill: #334155; }
+      .raw { fill: #eff6ff; stroke: #60a5fa; }
+      .semantic { fill: #f0fdf4; stroke: #4ade80; }
+      .asset { fill: #fff7ed; stroke: #fb923c; }
+      .runtime { fill: #f5f3ff; stroke: #a78bfa; }
+      .review { fill: #fdf2f8; stroke: #f472b6; }
+      .band { fill: #ffffff; stroke: #cbd5e1; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="520"/>
+  <text class="title" x="56" y="64">Workflow Data Lifecycle</text>
+  <text class="subtitle" x="56" y="92">The data path moves from raw inputs to durable assets, then to deterministic outputs and reviewable trace.</text>
+
+  <rect class="stage raw" x="56" y="160" width="130" height="92" rx="8"/>
+  <text class="stage-title" x="82" y="191">Case Input</text>
+  <text class="stage-text" x="78" y="217">Documents</text>
+  <text class="stage-text" x="78" y="238">Context</text>
+
+  <rect class="stage semantic" x="218" y="160" width="154" height="92" rx="8"/>
+  <text class="stage-title" x="242" y="191">Understanding</text>
+  <text class="stage-text" x="242" y="217">Classify</text>
+  <text class="stage-text" x="242" y="238">Extract facts</text>
+
+  <rect class="stage asset" x="404" y="160" width="130" height="92" rx="8"/>
+  <text class="stage-title" x="430" y="191">Fact Asset</text>
+  <text class="stage-text" x="429" y="217">Evidence refs</text>
+  <text class="stage-text" x="429" y="238">Confidence</text>
+
+  <rect class="stage semantic" x="566" y="160" width="154" height="92" rx="8"/>
+  <text class="stage-title" x="591" y="191">Compilation</text>
+  <text class="stage-text" x="591" y="217">Interpret policy</text>
+  <text class="stage-text" x="591" y="238">Generate flow</text>
+
+  <rect class="stage asset" x="752" y="160" width="130" height="92" rx="8"/>
+  <text class="stage-title" x="778" y="191">Rule Asset</text>
+  <text class="stage-text" x="777" y="217">Nodes</text>
+  <text class="stage-text" x="777" y="238">Transitions</text>
+
+  <rect class="stage runtime" x="914" y="160" width="150" height="92" rx="8"/>
+  <text class="stage-title" x="939" y="191">Execution</text>
+  <text class="stage-text" x="939" y="217">Evaluate</text>
+  <text class="stage-text" x="939" y="238">Record trace</text>
+
+  <rect class="stage review" x="1096" y="160" width="128" height="92" rx="8"/>
+  <text class="stage-title" x="1122" y="191">Review</text>
+  <text class="stage-text" x="1120" y="217">Result</text>
+  <text class="stage-text" x="1120" y="238">Decision</text>
+
+  <path class="line" d="M186 206 H218"/>
+  <path class="line" d="M372 206 H404"/>
+  <path class="line" d="M534 206 H566"/>
+  <path class="line" d="M720 206 H752"/>
+  <path class="line" d="M882 206 H914"/>
+  <path class="line" d="M1064 206 H1096"/>
+
+  <rect class="band" x="120" y="332" width="1040" height="82" rx="8"/>
+  <text class="note" x="152" y="365">Governance increases as data moves right:</text>
+  <text class="stage-text" x="152" y="392">raw source -> extracted fact -> approved rule -> replayable result -> reviewable evidence and trace</text>
+
+  <path d="M196 288 C320 330 490 330 614 288" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <text class="stage-text" x="350" y="318">semantic processing</text>
+  <path d="M700 288 C812 330 976 330 1088 288" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <text class="stage-text" x="850" y="318">deterministic runtime</text>
+</svg>

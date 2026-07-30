@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise AI Workflow User Journey</title>
+  <desc id="desc">Swimlane journey showing business user submission, platform processing, and reviewer decision.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 15px Arial, sans-serif; fill: #475569; }
+      .lane { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .lane-label { font: 700 14px Arial, sans-serif; fill: #334155; }
+      .step { stroke-width: 2; rx: 8; }
+      .step-title { font: 700 14px Arial, sans-serif; fill: #0f172a; }
+      .step-text { font: 400 12px Arial, sans-serif; fill: #475569; }
+      .line { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .user { fill: #eff6ff; stroke: #60a5fa; }
+      .platform { fill: #f0fdf4; stroke: #4ade80; }
+      .reviewer { fill: #fdf2f8; stroke: #f472b6; }
+      .asset { fill: #fff7ed; stroke: #fb923c; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="620"/>
+  <text class="title" x="56" y="62">User Journey</text>
+  <text class="subtitle" x="56" y="90">The pattern supports a business workflow where AI assists processing, while final accountability remains explicit.</text>
+
+  <rect class="lane" x="56" y="126" width="1168" height="120" rx="8"/>
+  <text class="lane-label" x="78" y="156">Business User</text>
+
+  <rect class="lane" x="56" y="262" width="1168" height="160" rx="8"/>
+  <text class="lane-label" x="78" y="292">Workflow Platform</text>
+
+  <rect class="lane" x="56" y="438" width="1168" height="120" rx="8"/>
+  <text class="lane-label" x="78" y="468">Reviewer / Approver</text>
+
+  <rect class="step user" x="196" y="150" width="150" height="66" rx="8"/>
+  <text class="step-title" x="222" y="177">Submit Case</text>
+  <text class="step-text" x="222" y="199">Documents and context</text>
+
+  <rect class="step platform" x="406" y="286" width="156" height="72" rx="8"/>
+  <text class="step-title" x="431" y="313">Extract Facts</text>
+  <text class="step-text" x="431" y="335">Evidence-linked outputs</text>
+
+  <rect class="step asset" x="624" y="286" width="156" height="72" rx="8"/>
+  <text class="step-title" x="648" y="313">Prepare Assets</text>
+  <text class="step-text" x="648" y="335">Facts, rules, flow</text>
+
+  <rect class="step platform" x="842" y="286" width="156" height="72" rx="8"/>
+  <text class="step-title" x="867" y="313">Run Flow</text>
+  <text class="step-text" x="867" y="335">Deterministic execution</text>
+
+  <rect class="step reviewer" x="910" y="462" width="166" height="66" rx="8"/>
+  <text class="step-title" x="938" y="489">Review Output</text>
+  <text class="step-text" x="938" y="511">Facts, result, trace</text>
+
+  <rect class="step reviewer" x="1092" y="462" width="100" height="66" rx="8"/>
+  <text class="step-title" x="1115" y="489">Decide</text>
+  <text class="step-text" x="1111" y="511">Approve</text>
+
+  <path class="line" d="M346 183 C386 183 370 322 406 322"/>
+  <path class="line" d="M562 322 H624"/>
+  <path class="line" d="M780 322 H842"/>
+  <path class="line" d="M998 322 C1044 322 1026 462 1000 462"/>
+  <path class="line" d="M1076 495 H1092"/>
+
+  <text class="step-text" x="202" y="240">WorkflowRequest</text>
+  <text class="step-text" x="423" y="382">FactAsset</text>
+  <text class="step-text" x="652" y="382">RuleAsset</text>
+  <text class="step-text" x="855" y="382">ExecutionResult + Trace</text>
+  <text class="step-text" x="930" y="548">Human accountability boundary</text>
+</svg>

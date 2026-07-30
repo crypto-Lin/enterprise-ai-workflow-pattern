@@ -1,0 +1,20 @@
+{
+  "status": "Success",
+  "last_node": "final_recommendation",
+  "steps_executed": 3,
+  "result": [
+    {
+      "name": "recommendation",
+      "value": "approve_for_human_review",
+      "description": "Rule-based recommendation for human review."
+    }
+  ],
+  "trace_ref": "TRACE-CASE-001-V1",
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:06:00Z"
+  }
+}

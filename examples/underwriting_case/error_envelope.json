@@ -1,0 +1,16 @@
+{
+  "status": "Failed",
+  "error": {
+    "code": "RULE_EXECUTION_ERROR",
+    "message": "Node execution failed.",
+    "detail": "Function compare_number received a non-numeric left operand.",
+    "suggestion": "Check the input variable mapping for annual_income."
+  },
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:06:10Z"
+  }
+}

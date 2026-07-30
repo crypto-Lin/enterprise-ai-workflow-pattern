@@ -1,0 +1,173 @@
+{
+  "asset_type": "rule_asset",
+  "asset_id": "RULE-UNDERWRITING-001-V1",
+  "asset_version": "1.0.0",
+  "flow_name": "underwriting_case_review",
+  "start_node": "income_check",
+  "variables": [
+    {
+      "name": "annual_income",
+      "type": "number",
+      "description": "Applicant annual income."
+    },
+    {
+      "name": "credit_score",
+      "type": "number",
+      "description": "Applicant credit score."
+    }
+  ],
+  "nodes": [
+    {
+      "node_name": "income_check",
+      "description": "Check whether the applicant income meets the minimum threshold.",
+      "input_variables": [
+        {
+          "name": "annual_income",
+          "type": "number",
+          "description": "Applicant annual income."
+        }
+      ],
+      "execution_logic": {
+        "type": "chain",
+        "chain": {
+          "steps": [
+            {
+              "step_name": "evaluate_income_threshold",
+              "function": "compare_number",
+              "description": "Evaluate whether annual income is at least 50000.",
+              "args": {
+                "left": "$annual_income",
+                "operator": ">=",
+                "right": 50000
+              },
+              "output_variables": [
+                {
+                  "name": "income_check_passed",
+                  "type": "boolean",
+                  "description": "Whether the income threshold passed."
+                }
+              ]
+            }
+          ],
+          "return_step": "evaluate_income_threshold"
+        }
+      },
+      "next_step_logic": [
+        {
+          "condition": "income_check_passed == true",
+          "next_node": "credit_check",
+          "exit": false
+        },
+        {
+          "condition": "income_check_passed == false",
+          "next_node": null,
+          "exit": true,
+          "exit_description": "Income is below the minimum threshold."
+        }
+      ]
+    },
+    {
+      "node_name": "credit_check",
+      "description": "Check whether the applicant credit score meets the minimum threshold.",
+      "input_variables": [
+        {
+          "name": "credit_score",
+          "type": "number",
+          "description": "Applicant credit score."
+        }
+      ],
+      "execution_logic": {
+        "type": "chain",
+        "chain": {
+          "steps": [
+            {
+              "step_name": "evaluate_credit_threshold",
+              "function": "compare_number",
+              "description": "Evaluate whether credit score is at least 680.",
+              "args": {
+                "left": "$credit_score",
+                "operator": ">=",
+                "right": 680
+              },
+              "output_variables": [
+                {
+                  "name": "credit_check_passed",
+                  "type": "boolean",
+                  "description": "Whether the credit score threshold passed."
+                }
+              ]
+            }
+          ],
+          "return_step": "evaluate_credit_threshold"
+        }
+      },
+      "next_step_logic": [
+        {
+          "condition": "credit_check_passed == true",
+          "next_node": "final_recommendation",
+          "exit": false
+        },
+        {
+          "condition": "credit_check_passed == false",
+          "next_node": null,
+          "exit": true,
+          "exit_description": "Credit score is below the minimum threshold."
+        }
+      ]
+    },
+    {
+      "node_name": "final_recommendation",
+      "description": "Create the final rule-based recommendation for human review.",
+      "input_variables": [
+        {
+          "name": "income_check_passed",
+          "type": "boolean",
+          "description": "Whether the income threshold passed."
+        },
+        {
+          "name": "credit_check_passed",
+          "type": "boolean",
+          "description": "Whether the credit score threshold passed."
+        }
+      ],
+      "execution_logic": {
+        "type": "chain",
+        "chain": {
+          "steps": [
+            {
+              "step_name": "recommend_approval",
+              "function": "set_value",
+              "description": "Set the final recommendation when all rule checks passed.",
+              "args": {
+                "value": "approve_for_human_review"
+              },
+              "output_variables": [
+                {
+                  "name": "recommendation",
+                  "type": "string",
+                  "description": "Rule-based recommendation for human review."
+                }
+              ]
+            }
+          ],
+          "return_step": "recommend_approval"
+        }
+      },
+      "next_step_logic": [
+        {
+          "condition": "recommendation == 'approve_for_human_review'",
+          "next_node": null,
+          "exit": true,
+          "exit_description": "All checks passed. Human review is still required."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:04:00Z"
+  }
+}

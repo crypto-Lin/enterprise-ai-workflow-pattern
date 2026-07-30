@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/enterprise-ai-workflow-pattern/execution_context.schema.json",
+  "title": "ExecutionContext",
+  "type": "object",
+  "required": [
+    "flow_name",
+    "node_name",
+    "input_variables",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "flow_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "node_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_variables": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    }
+  },
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "request_id",
+        "correlation_id",
+        "timestamp"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "correlation_id": {
+          "type": "string"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

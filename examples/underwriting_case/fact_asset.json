@@ -1,0 +1,52 @@
+{
+  "asset_type": "fact_asset",
+  "asset_id": "FACT-CASE-001-V1",
+  "asset_version": "1.0.0",
+  "facts": [
+    {
+      "name": "annual_income",
+      "value": 96000,
+      "confidence": 0.97,
+      "evidence_ref": {
+        "document_id": "DOC-001",
+        "page": 2,
+        "locator": {
+          "type": "text_span",
+          "value": "Annual income: 96000"
+        }
+      }
+    },
+    {
+      "name": "credit_score",
+      "value": 715,
+      "confidence": 0.95,
+      "evidence_ref": {
+        "document_id": "DOC-002",
+        "page": 1,
+        "locator": {
+          "type": "field",
+          "value": "credit_score"
+        }
+      }
+    }
+  ],
+  "source_documents": [
+    {
+      "document_id": "DOC-001",
+      "document_type": "loan_application",
+      "source_uri": "s3://enterprise-ai-workflow/examples/case-001/loan-application.pdf"
+    },
+    {
+      "document_id": "DOC-002",
+      "document_type": "bank_statement",
+      "source_uri": "s3://enterprise-ai-workflow/examples/case-001/bank-statement.pdf"
+    }
+  ],
+  "meta": {
+    "schema_version": "1.0.0",
+    "request_id": "REQ-001",
+    "correlation_id": "CORR-001",
+    "case_id": "CASE-001",
+    "timestamp": "2026-07-30T10:02:00Z"
+  }
+}
